@@ -22,7 +22,7 @@
 环境要求：**Node.js 18+**。运行时零第三方依赖。
 
 ```powershell
-git clone <本仓库地址> ai-team-workbench
+git clone https://github.com/xiha589/ai-team-workbench.git ai-team-workbench
 cd ai-team-workbench
 node start.mjs
 ```
