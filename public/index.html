@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10201c">
+  <meta name="description" content="AI 协作台：把 Gemini、GPT、Antigravity 组织成一个用文件交接的半自动团队。">
+  <title>AI 协作台 · 半自动多智能体工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310201c'/%3E%3Ccircle cx='22' cy='24' r='8' fill='%23b7ffe5'/%3E%3Ccircle cx='43' cy='22' r='8' fill='%23ffd45c'/%3E%3Ccircle cx='32' cy='43' r='8' fill='%23ff5b3d'/%3E%3Cpath d='M27 26l10 12M37 25l-8 12' stroke='%23fff8e8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="app" class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#" id="brandHome" aria-label="AI 协作台首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42"><circle cx="12" cy="13" r="6"/><circle cx="30" cy="12" r="6"/><circle cx="21" cy="29" r="6"/><path d="M16 15l8 10M27 15l-7 10"/></svg></span>
+      <span class="brand-copy"><b>AI 协作台</b><small>TEAM WORKBENCH</small></span>
+    </a>
+    <div class="local-pill"><i></i><span>本地协作中</span><em id="sideTaskCount">0 个任务</em></div>
+
+    <nav class="nav" id="statusNav" aria-label="按状态筛选"></nav>
+
+    <div class="side-section">
+      <div class="side-label">你的 AI 团队</div>
+      <div id="roleMini" class="role-mini"></div>
+    </div>
+
+    <div class="side-section">
+      <div class="side-label">快捷入口</div>
+      <div id="quickLinks" class="quick-links"></div>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="mode-row"><span>半自动模式</span><b>省额度</b></div>
+      <p>不新增 API 账单，消耗各家账号原本额度。资料、提示词和交付物都留在本机。</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title-block">
+        <div class="eyebrow"><span></span> SEMI-AUTOMATIC AI TEAM</div>
+        <h1>把一群 AI，<em>组成一个团队。</em></h1>
+        <p>一个总控，三家专长。只交文件，不背聊天记录。</p>
+      </div>
+      <div class="top-actions">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜索任务标题、目标或编号…" autocomplete="off"></label>
+        <button class="btn ghost" id="guideBtn" type="button">怎么用</button>
+        <button class="btn primary" id="newTaskBtn" type="button"><b>＋</b> 新建任务</button>
+      </div>
+    </header>
+
+    <section class="summary-strip" aria-label="协作概览">
+      <div class="summary-copy"><span class="spark">✦</span><p><b>好交接 = 好结果。</b> 先写清验收标准，再让任何 AI 开工；复制交接提示词，完成后回到这里收件验收。</p></div>
+      <div class="summary-stats" id="summaryStats"></div>
+    </section>
+
+    <section class="board" id="board" aria-live="polite"><div class="loading"><span></span><p>正在整理任务板…</p></div></section>
+
+    <footer class="main-foot">
+      <span>AI 协作台 v1.0 · 本地文件驱动</span>
+      <span>根目录：<code id="rootPath">…</code></span>
+      <button type="button" class="link-btn" id="openRootBtn">打开共享文件夹 ↗</button>
+    </footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modalRoot"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

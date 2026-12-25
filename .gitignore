@@ -1,0 +1,12 @@
+node_modules/
+.workbench/
+tasks/
+artifacts/
+projects/
+archive/
+tests/screenshots/
+*.lnk
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
